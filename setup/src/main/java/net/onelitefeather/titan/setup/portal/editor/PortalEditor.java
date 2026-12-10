@@ -393,7 +393,7 @@ public final class PortalEditor {
     }
 
     private static Optional<Invalid> invalidRadius(double radius) {
-        if (!(radius > 0) || Double.isInfinite(radius)) {
+        if (radius <= 0 || !Double.isFinite(radius)) {
             return Optional.of(new Invalid("the radius must be a number greater than 0"));
         }
         return Optional.empty();

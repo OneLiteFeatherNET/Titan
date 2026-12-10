@@ -20,6 +20,7 @@ import net.minestom.server.coordinate.Vec;
 import net.onelitefeather.titan.core.portal.Box;
 import net.onelitefeather.titan.core.portal.Disc;
 import net.onelitefeather.titan.core.portal.Portal;
+import net.onelitefeather.titan.core.portal.PortalProblem;
 import net.onelitefeather.titan.setup.portal.InMemoryPortalStore;
 import net.onelitefeather.titan.setup.portal.PortalStore;
 import net.onelitefeather.titan.setup.portal.editor.PortalEditResult.Pending;
@@ -108,9 +109,9 @@ class PortalEditorSaveAllTest {
 
         SaveAllResult result = editor.saveAll(ALICE);
 
-        Rejected rejected = assertInstanceOf(Rejected.class, result.results().get(0), "the rejected draft is reported with its reason");
+        Rejected rejected = assertInstanceOf(Rejected.class, result.results().getFirst(), "the rejected draft is reported with its reason");
         assertEquals("ring", rejected.id(), "the rejection names the draft's id");
-        assertEquals(List.of("normal must not have length 0"), rejected.problems().stream().map(problem -> problem.reason()).toList(), "the reason comes from the validator");
+        assertEquals(List.of("normal must not have length 0"), rejected.problems().stream().map(PortalProblem::reason).toList(), "the reason comes from the validator");
         assertInstanceOf(Saved.class, result.results().get(1), "the valid draft is still saved");
         assertEquals(List.of("ring", "a"), ids(store.portals()), "the broken portal stays, the valid one is appended");
         assertEquals(List.of("ring"), openDraftIds(ALICE), "only the rejected draft stays open");

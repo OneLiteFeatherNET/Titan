@@ -57,12 +57,11 @@ final class LabelReader implements LabelReadings {
     @Override
     public LabelReading read(Portal portal) {
         return switch (LabelSource.orDefault(portal)) {
-            case LabelSource.Task source -> remote(portal, SourceType.TASK, source.name());
-            case LabelSource.Group source -> remote(portal, SourceType.GROUP, source.name());
-            case LabelSource.Service source -> remote(portal, SourceType.SERVICE, source.name());
-            case LabelSource.Local ignored -> new LabelReading.Local(this.localPlayers.getAsInt());
-            case LabelSource.Unknown source ->
-                unavailable(portal, String.valueOf(source.type()), "");
+            case LabelSource.Task(String name) -> remote(portal, SourceType.TASK, name);
+            case LabelSource.Group(String name) -> remote(portal, SourceType.GROUP, name);
+            case LabelSource.Service(String name) -> remote(portal, SourceType.SERVICE, name);
+            case LabelSource.Local() -> new LabelReading.Local(this.localPlayers.getAsInt());
+            case LabelSource.Unknown(String type) -> unavailable(portal, String.valueOf(type), "");
         };
     }
 

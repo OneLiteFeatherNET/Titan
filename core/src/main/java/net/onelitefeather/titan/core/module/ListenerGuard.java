@@ -65,10 +65,6 @@ final class ListenerGuard {
     }
 
     /**
-     * Like {@link #guard(Consumer)}, but also records the module id and puts it in the SLF4J MDC
-     * for the whole call, so the module's own logging carries it too.
-     */
-    /**
      * Like {@link #guard(Consumer)}, but also records the module id, puts it in the SLF4J MDC for
      * the whole call, and counts every failure as
      * {@code titan.listener.failures{titan.feature}}. The meter comes from the caller, so this

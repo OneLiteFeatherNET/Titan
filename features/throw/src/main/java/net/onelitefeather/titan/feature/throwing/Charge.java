@@ -55,7 +55,7 @@ final class Charge {
      * @return the speed of the throw in blocks per second
      */
     static double speed(double strength) {
-        double clamped = Math.max(0.0, Math.min(1.0, strength));
+        double clamped = Math.clamp(strength, 0.0, 1.0);
         return MIN_SPEED + (MAX_SPEED - MIN_SPEED) * clamped;
     }
 }

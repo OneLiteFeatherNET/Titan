@@ -197,12 +197,12 @@ final class PlayerSettingsService implements PlayerSettings {
 
         boolean effective(BooleanSetting setting) {
             Stored value = this.stored.get(setting.key());
-            return value == null || !(value.value() instanceof SettingValue.Flag flag) ? setting.defaultValue() : flag.enabled();
+            return value != null && value.value() instanceof SettingValue.Flag(boolean enabled) ? enabled : setting.defaultValue();
         }
 
         int effective(LevelSetting setting) {
             Stored value = this.stored.get(setting.key());
-            return value == null || !(value.value() instanceof SettingValue.Level level) ? setting.defaultLevel() : level.value();
+            return value != null && value.value() instanceof SettingValue.Level(int level) ? level : setting.defaultLevel();
         }
     }
 }

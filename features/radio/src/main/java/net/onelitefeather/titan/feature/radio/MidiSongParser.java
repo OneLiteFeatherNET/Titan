@@ -76,7 +76,7 @@ final class MidiSongParser {
 
     // Every track's events in one order by tick. The program of a channel is the last program change before the note.
     // The velocity of a note is scaled by the channel volume and expression set before it; a note that scales to 0 is dropped.
-    private static List<NoteMapper.RawNote> collect(Sequence sequence) throws SongFormatException {
+    private static List<NoteMapper.RawNote> collect(Sequence sequence) {
         List<TimedMessage> events = new ArrayList<>();
         for (Track track : sequence.getTracks()) {
             for (int index = 0; index < track.size(); index++) {

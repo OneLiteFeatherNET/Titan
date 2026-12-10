@@ -141,7 +141,7 @@ class ConfigFileWatchIntegrationTest {
                         this.seen.add(line);
                         this.pending.add(line);
                     }
-                } catch (IOException ignored) {
+                } catch (IOException _) {
                     // the child closed its stdout as part of exiting; nothing left to read
                 }
             }, "config-file-watch-integration-test-output-reader");

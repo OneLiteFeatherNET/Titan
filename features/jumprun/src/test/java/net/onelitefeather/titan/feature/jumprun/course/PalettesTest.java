@@ -15,11 +15,6 @@
  */
 package net.onelitefeather.titan.feature.jumprun.course;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -27,6 +22,8 @@ import java.util.random.RandomGenerator;
 import java.util.random.RandomGeneratorFactory;
 import net.minestom.server.instance.block.Block;
 import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 /** The palettes the module ships with, and how a palette draws. */
 class PalettesTest {
@@ -86,7 +83,7 @@ class PalettesTest {
         RandomGenerator random = seeded(5L);
 
         for (int i = 0; i < 200; i++) {
-            assertTrue(stairs.drawOther(east, random).id() != east.id(), "another type than the east facing one");
+            assertNotEquals(east.id(), stairs.drawOther(east, random).id(), "another type than the east facing one");
         }
     }
 

@@ -39,7 +39,7 @@ final class ChargeMeter {
     /** Fills the bar to {@code strength}, from 0 to 1. Does nothing unless {@link #begin} ran. */
     void show(Player thrower, double strength) {
         if (this.saved.containsKey(thrower.getUuid())) {
-            thrower.setExp((float) Math.max(0.0, Math.min(1.0, strength)));
+            thrower.setExp((float) Math.clamp(strength, 0.0, 1.0));
         }
     }
 

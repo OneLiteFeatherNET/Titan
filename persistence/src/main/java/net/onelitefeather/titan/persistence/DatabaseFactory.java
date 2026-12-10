@@ -52,7 +52,7 @@ final class DatabaseFactory {
 
     @Bean(destroyMethod = "close")
     SessionFactory sessionFactory(DatabaseSettings settings, HikariDataSource dataSource, List<PersistenceUnit> units, SchemaMigrations migrations) {
-        return (SessionFactory) hibernateConfiguration(settings, dataSource, units).createEntityManagerFactory();
+        return hibernateConfiguration(settings, dataSource, units).createEntityManagerFactory();
     }
 
     static HibernatePersistenceConfiguration hibernateConfiguration(DatabaseSettings settings, HikariDataSource dataSource, List<PersistenceUnit> units) {
