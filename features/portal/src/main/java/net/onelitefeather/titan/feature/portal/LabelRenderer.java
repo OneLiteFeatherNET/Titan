@@ -42,9 +42,9 @@ final class LabelRenderer {
             case LabelReading.Remote remote when remote.count().running() ->
                 LabelText.render(parser, label, portal.task(), String.valueOf(remote.count().online()), String.valueOf(remote.count().max()), false);
             // A source that is not running shows zeros, whatever the provider reported for it.
-            case LabelReading.Remote ignored ->
+            case LabelReading.Remote _ ->
                 LabelText.render(parser, label, portal.task(), "0", "0", true);
-            case LabelReading.Failed ignored ->
+            case LabelReading.Failed _ ->
                 LabelText.render(parser, label, portal.task(), "0", "0", true);
         };
     }

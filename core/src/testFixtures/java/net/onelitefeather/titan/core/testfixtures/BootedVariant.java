@@ -77,7 +77,7 @@ public final class BootedVariant implements AutoCloseable {
                     this.seen.add(line);
                     this.pending.add(line);
                 }
-            } catch (IOException ignored) {
+            } catch (IOException _) {
                 // the child closed its stdout as part of exiting; nothing left to read
             }
         }, "boot-smoke-output-reader");

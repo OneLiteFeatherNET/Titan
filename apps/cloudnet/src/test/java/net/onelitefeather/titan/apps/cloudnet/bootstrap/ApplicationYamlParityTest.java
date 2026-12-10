@@ -114,13 +114,13 @@ class ApplicationYamlParityTest {
         }
         try {
             Object actual = switch (expected) {
-                case Boolean ignored -> configuration.getBool(key);
-                case Integer ignored -> configuration.getInt(key);
-                case Double ignored -> configuration.getDecimal(key).doubleValue();
+                case Boolean _ -> configuration.getBool(key);
+                case Integer _ -> configuration.getInt(key);
+                case Double _ -> configuration.getDecimal(key).doubleValue();
                 default -> raw.get();
             };
             return actual.equals(expected) ? Optional.empty() : Optional.of(key + ": expected " + expected + " but was " + actual);
-        } catch (RuntimeException unreadable) {
+        } catch (RuntimeException _) {
             return Optional.of(key + ": " + raw.get() + " is not readable as " + expected.getClass().getSimpleName());
         }
     }

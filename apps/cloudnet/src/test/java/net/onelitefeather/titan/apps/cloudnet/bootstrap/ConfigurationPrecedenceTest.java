@@ -251,7 +251,7 @@ class ConfigurationPrecedenceTest {
                 while ((line = reader.readLine()) != null) {
                     lines.add(line);
                 }
-            } catch (IOException ignored) {
+            } catch (IOException _) {
                 // the child closed its stdout as part of exiting; nothing left to read
             }
         }, "configuration-precedence-test-output-reader");

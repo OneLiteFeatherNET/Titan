@@ -56,7 +56,7 @@ class DatabaseWriterTest {
             entered.countDown();
             try {
                 release.await();
-            } catch (InterruptedException e) {
+            } catch (InterruptedException _) {
                 Thread.currentThread().interrupt();
                 return;
             }
@@ -89,7 +89,7 @@ class DatabaseWriterTest {
         SpanContext caller = SpanContext.create("0123456789abcdef0123456789abcdef", "0123456789abcdef", TraceFlags.getSampled(), TraceState.getDefault());
         AtomicReference<SpanContext> seenInTask = new AtomicReference<>();
 
-        try (Scope ignored = Span.wrap(caller).makeCurrent()) {
+        try (var _ = Span.wrap(caller).makeCurrent()) {
             writer.execute(() -> seenInTask.set(Span.current().getSpanContext()));
         }
         writer.close();
