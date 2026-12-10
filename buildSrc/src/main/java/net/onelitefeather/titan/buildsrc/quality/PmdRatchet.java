@@ -17,7 +17,6 @@ package net.onelitefeather.titan.buildsrc.quality;
 
 import java.io.IOException;
 import java.io.Reader;
-import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;

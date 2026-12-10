@@ -92,7 +92,7 @@ final class NoteMapper {
         int centre = instrument.baseKey() + Pitch.CENTRE;
         Comparator<Integer> mostNotesInRegister = Comparator.comparingLong(shift -> -countInRegister(instrument, keys, shift));
         Comparator<Integer> nearestCentre = Comparator.comparingInt(shift -> Math.abs(median + shift - centre));
-        return SHIFTS.stream().min(mostNotesInRegister.thenComparingInt(shift -> Math.abs(shift)).thenComparing(nearestCentre).thenComparingInt(shift -> shift)).orElseThrow();
+        return SHIFTS.stream().min(mostNotesInRegister.thenComparingInt(Math::abs).thenComparing(nearestCentre).thenComparingInt(shift -> shift)).orElseThrow();
     }
 
     private static long countInRegister(RadioInstrument instrument, List<Integer> keys, int shift) {
