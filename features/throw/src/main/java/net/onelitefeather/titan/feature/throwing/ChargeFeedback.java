@@ -46,7 +46,7 @@ final class ChargeFeedback {
      * @return the colour for {@code strength}, clamped to 0 to 1
      */
     static TextColor colour(double strength) {
-        double clamped = Math.max(0.0, Math.min(1.0, strength));
+        double clamped = Math.clamp(strength, 0.0, 1.0);
         if (clamped <= 0.5) {
             return blend(LOW, MIDDLE, clamped * 2);
         }
@@ -60,8 +60,11 @@ final class ChargeFeedback {
     static Component meter(double strength) {
         int filled = filledCells(strength);
         TextColor colour = colour(strength);
-        long percent = Math.round(Math.max(0.0, Math.min(1.0, strength)) * 100);
-        return Component.text(String.valueOf(FILLED).repeat(filled), colour).append(Component.text(String.valueOf(EMPTY).repeat(CELLS - filled), NamedTextColor.DARK_GRAY)).append(Component.text(" " + percent + "%", colour));
+        long percent = Math.round(Math.clamp(strength, 0.0, 1.0) * 100);
+
+        return Component.text(String.valueOf(FILLED).repeat(filled), colour)
+                .append(Component.text(String.valueOf(EMPTY).repeat(CELLS - filled), NamedTextColor.DARK_GRAY))
+                .append(Component.text(" " + percent + "%", colour));
     }
 
     private static TextColor blend(TextColor from, TextColor to, double fraction) {
@@ -73,7 +76,7 @@ final class ChargeFeedback {
 
     /** @return the tone's pitch: from 0.5 at no charge up to 2.0 at a full one */
     static float pitch(double strength) {
-        double clamped = Math.max(0.0, Math.min(1.0, strength));
+        double clamped = Math.clamp(strength, 0.0, 1.0);
         return (float) (0.5 + 1.5 * clamped);
     }
 
@@ -86,7 +89,7 @@ final class ChargeFeedback {
     }
 
     static int filledCells(double strength) {
-        double clamped = Math.max(0.0, Math.min(1.0, strength));
+        double clamped = Math.clamp(strength, 0.0, 1.0);
         return (int) Math.round(clamped * CELLS);
     }
 }
