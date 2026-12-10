@@ -197,15 +197,18 @@ public final class PortalCommand extends Command {
 
     private void followPreview(Player player, String id, PortalEditResult result) {
         switch (result) {
-            case PortalEditResult.Pending(_, _) , PortalEditResult.Complete(_) ->
-                    startPreviews(player, id, false);
-            case PortalEditResult.LabelUpdated(_, _, _) ->
-                    startPreviews(player, id, true);
-            case PortalEditResult.Saved(_), PortalEditResult.Updated(_),
-                 PortalEditResult.Removed(_), PortalEditResult.Cancelled(_) ->
-                    stopPreviews(player, id);
-            case PortalEditResult.Rejected(_, _), PortalEditResult.Invalid(_),
-                 PortalEditResult.Unknown(_) -> {
+            case PortalEditResult.Pending _ -> startPreviews(player, id, false);
+            case PortalEditResult.Complete _ -> startPreviews(player, id, false);
+            case PortalEditResult.LabelUpdated _ -> startPreviews(player, id, true);
+            case PortalEditResult.Saved _ -> stopPreviews(player, id);
+            case PortalEditResult.Updated _ -> stopPreviews(player, id);
+            case PortalEditResult.Removed _ -> stopPreviews(player, id);
+            case PortalEditResult.Cancelled _ -> stopPreviews(player, id);
+            case PortalEditResult.Rejected _ -> {
+            }
+            case PortalEditResult.Invalid _ -> {
+            }
+            case PortalEditResult.Unknown _ -> {
             }
         }
     }
