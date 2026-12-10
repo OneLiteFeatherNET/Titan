@@ -40,6 +40,8 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
+import static org.junit.jupiter.api.Assertions.*;
+
 /** Every test gets its own {@code Env}, lobby instance, titan node, module and random seed. */
 @ExtendWith(MicrotusExtension.class)
 class AmbienceModuleTest {
@@ -87,9 +89,9 @@ class AmbienceModuleTest {
             start(env, titan, lobby, zone(null, null, List.of(APPARITION)));
             ticks(env, TAKTS);
             List<Entity> figures = silhouettes(lobby);
-            Assertions.assertEquals(1, figures.size(), "one silhouette exists for the player who is near");
-            Assertions.assertTrue(figures.getFirst().getViewers().contains(near), "the near player sees the silhouette");
-            Assertions.assertFalse(figures.getFirst().getViewers().contains(far), "the player outside the zone does not");
+            assertEquals(1, figures.size(), "one silhouette exists for the player who is near");
+            assertTrue(figures.getFirst().getViewers().contains(near), "the near player sees the silhouette");
+            assertFalse(figures.getFirst().getViewers().contains(far), "the player outside the zone does not");
         }
     }
 
@@ -103,7 +105,7 @@ class AmbienceModuleTest {
             ticks(env, TAKTS);
             near.teleport(new Pos(10.5, 40, 7.5)).join();
             ticks(env, TAKTS);
-            Assertions.assertTrue(silhouettes(lobby).isEmpty(), "within 4 blocks the silhouette is gone");
+            assertTrue(silhouettes(lobby).isEmpty(), "within 4 blocks the silhouette is gone");
         }
     }
 
@@ -115,10 +117,10 @@ class AmbienceModuleTest {
         try (TestTitanNode titan = TestTitanNode.attach(env)) {
             start(env, titan, lobby, zone(null, null, List.of(APPARITION)));
             ticks(env, TAKTS);
-            Assertions.assertEquals(1, silhouettes(lobby).size(), "precondition: the silhouette is shown before the player leaves");
+            assertEquals(1, silhouettes(lobby).size(), "precondition: the silhouette is shown before the player leaves");
             env.process().eventHandler().call(new PlayerDisconnectEvent(near));
             ticks(env, TAKTS);
-            Assertions.assertTrue(silhouettes(lobby).isEmpty(), "a silhouette of a player who left is not kept");
+            assertTrue(silhouettes(lobby).isEmpty(), "a silhouette of a player who left is not kept");
         }
     }
 
@@ -135,8 +137,8 @@ class AmbienceModuleTest {
         try (TestTitanNode titan = TestTitanNode.attach(env)) {
             start(env, titan, lobby, zone(null, new AmbienceZone.Sounds("ambient.cave", 1, 1), List.of()));
             ticks(env, 60);
-            Assertions.assertTrue(insideSent.collect().stream().anyMatch(packet -> packet.getClass().getSimpleName().contains("Sound")), "the player inside the zone hears the ambient sound");
-            Assertions.assertTrue(outsideSent.collect().stream().noneMatch(packet -> packet.getClass().getSimpleName().contains("Sound")), "the player outside hears nothing");
+            assertTrue(insideSent.collect().stream().anyMatch(packet -> packet.getClass().getSimpleName().contains("Sound")), "the player inside the zone hears the ambient sound");
+            assertTrue(outsideSent.collect().stream().noneMatch(packet -> packet.getClass().getSimpleName().contains("Sound")), "the player outside hears nothing");
         }
     }
 
@@ -153,8 +155,8 @@ class AmbienceModuleTest {
         try (TestTitanNode titan = TestTitanNode.attach(env)) {
             start(env, titan, lobby, zone(new AmbienceZone.Particles("white_ash", 3), null, List.of()));
             ticks(env, TAKTS);
-            Assertions.assertTrue(nearSent.collect().stream().anyMatch(packet -> packet instanceof ParticlePacket), "the player near the zone receives its particles");
-            Assertions.assertTrue(farSent.collect().stream().noneMatch(packet -> packet instanceof ParticlePacket), "the player far away receives none");
+            assertTrue(nearSent.collect().stream().anyMatch(ParticlePacket.class::isInstance), "the player near the zone receives its particles");
+            assertTrue(farSent.collect().stream().noneMatch(ParticlePacket.class::isInstance), "the player far away receives none");
         }
     }
 }
