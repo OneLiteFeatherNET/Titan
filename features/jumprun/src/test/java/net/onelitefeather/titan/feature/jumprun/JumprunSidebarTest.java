@@ -205,11 +205,7 @@ class JumprunSidebarTest {
             List<ServerPacket> sent = scene.collect();
             assertEquals(2, SidebarPackets.created(sent).size(), "one objective per run");
             assertEquals(1, SidebarPackets.removed(sent).size(), "the first one is gone, the second is running");
-            assertNotEquals(
-                    SidebarPackets.created(sent).get(0).objectiveName(),
-                    SidebarPackets.created(sent).get(1).objectiveName(),
-                    "each run has its own objective"
-            );
+            assertNotEquals(SidebarPackets.created(sent).get(0).objectiveName(), SidebarPackets.created(sent).get(1).objectiveName(), "each run has its own objective");
         }
     }
 }

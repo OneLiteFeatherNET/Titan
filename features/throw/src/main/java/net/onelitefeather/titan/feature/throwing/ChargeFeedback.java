@@ -62,9 +62,7 @@ final class ChargeFeedback {
         TextColor colour = colour(strength);
         long percent = Math.round(Math.clamp(strength, 0.0, 1.0) * 100);
 
-        return Component.text(String.valueOf(FILLED).repeat(filled), colour)
-                .append(Component.text(String.valueOf(EMPTY).repeat(CELLS - filled), NamedTextColor.DARK_GRAY))
-                .append(Component.text(" " + percent + "%", colour));
+        return Component.text(String.valueOf(FILLED).repeat(filled), colour).append(Component.text(String.valueOf(EMPTY).repeat(CELLS - filled), NamedTextColor.DARK_GRAY)).append(Component.text(" " + percent + "%", colour));
     }
 
     private static TextColor blend(TextColor from, TextColor to, double fraction) {

@@ -48,7 +48,8 @@ final class NpcLabel {
         PortalLabel label = npc.label();
         LabelSource source = label.source() != null ? label.source() : new LabelSource.Task(npc.task());
         return switch (source) {
-            case LabelSource.Local() -> LabelText.render(label, npc.task(), String.valueOf(lobbyPlayers), UNKNOWN_MAX, false);
+            case LabelSource.Local() ->
+                LabelText.render(label, npc.task(), String.valueOf(lobbyPlayers), UNKNOWN_MAX, false);
             case LabelSource.Task(String name) -> remote(npc, counts, SourceType.TASK, name);
             case LabelSource.Group(String name) -> remote(npc, counts, SourceType.GROUP, name);
             case LabelSource.Service(String name) -> remote(npc, counts, SourceType.SERVICE, name);

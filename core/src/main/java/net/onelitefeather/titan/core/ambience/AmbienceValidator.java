@@ -90,8 +90,7 @@ public final class AmbienceValidator {
         }
         // Negated on purpose: every comparison with NaN is false, so NaN is rejected as well.
         if (!(sounds.minSeconds() > 0) || !(sounds.maxSeconds() >= sounds.minSeconds())) {
-            problems.add("sounds interval must be positive with minSeconds <= maxSeconds but was "
-                    + sounds.minSeconds() + ".." + sounds.maxSeconds());
+            problems.add("sounds interval must be positive with minSeconds <= maxSeconds but was " + sounds.minSeconds() + ".." + sounds.maxSeconds());
         }
     }
 
