@@ -88,8 +88,10 @@ public final class AmbienceValidator {
         if (sounds.key() == null || !VanillaAmbience.isSound(sounds.key())) {
             problems.add("sounds.key '" + sounds.key() + "' is not a vanilla sound (expected " + String.join(", ", VanillaAmbience.SOUNDS) + ")");
         }
+        // Negated on purpose: every comparison with NaN is false, so NaN is rejected as well.
         if (!(sounds.minSeconds() > 0) || !(sounds.maxSeconds() >= sounds.minSeconds())) {
-            problems.add("sounds interval must be positive with minSeconds <= maxSeconds but was " + sounds.minSeconds() + ".." + sounds.maxSeconds());
+            problems.add("sounds interval must be positive with minSeconds <= maxSeconds but was "
+                    + sounds.minSeconds() + ".." + sounds.maxSeconds());
         }
     }
 

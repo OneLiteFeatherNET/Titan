@@ -52,6 +52,7 @@ public final class DiscPlacement {
      * @throws IllegalArgumentException if {@code look} has length zero
      */
     public static Vec normal(Vec look) {
+        // Negated on purpose: a NaN length fails the comparison and is rejected as well.
         if (!(look.length() > 0)) {
             throw new IllegalArgumentException("look direction must not have length 0");
         }
