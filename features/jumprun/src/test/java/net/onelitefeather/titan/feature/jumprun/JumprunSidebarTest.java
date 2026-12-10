@@ -16,9 +16,7 @@
 package net.onelitefeather.titan.feature.jumprun;
 
 import static net.onelitefeather.titan.feature.jumprun.SidebarPackets.plain;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.List;
 import java.util.UUID;
@@ -207,7 +205,11 @@ class JumprunSidebarTest {
             List<ServerPacket> sent = scene.collect();
             assertEquals(2, SidebarPackets.created(sent).size(), "one objective per run");
             assertEquals(1, SidebarPackets.removed(sent).size(), "the first one is gone, the second is running");
-            assertFalse(SidebarPackets.created(sent).get(0).objectiveName().equals(SidebarPackets.created(sent).get(1).objectiveName()), "each run has its own objective");
+            assertNotEquals(
+                    SidebarPackets.created(sent).get(0).objectiveName(),
+                    SidebarPackets.created(sent).get(1).objectiveName(),
+                    "each run has its own objective"
+            );
         }
     }
 }

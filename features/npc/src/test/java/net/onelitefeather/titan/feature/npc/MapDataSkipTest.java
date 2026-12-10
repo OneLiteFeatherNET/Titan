@@ -17,6 +17,7 @@ package net.onelitefeather.titan.feature.npc;
 
 import ch.qos.logback.classic.Level;
 import ch.qos.logback.classic.Logger;
+import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.read.ListAppender;
 import java.util.List;
 import net.minestom.server.coordinate.Pos;
@@ -57,7 +58,7 @@ class MapDataSkipTest {
     }
 
     private List<String> warnings() {
-        return this.appender.list.stream().filter(event -> event.getLevel() == Level.WARN).map(event -> event.getFormattedMessage()).toList();
+        return this.appender.list.stream().filter(event -> event.getLevel() == Level.WARN).map(ILoggingEvent::getFormattedMessage).toList();
     }
 
     @DisplayName("An NPC without a task is skipped with a warning and the others start")
