@@ -1,5 +1,33 @@
 # Changelog
 
+## [4.12.0](https://github.com/OneLiteFeatherNET/Titan/compare/v4.11.1...v4.12.0) (2026-12-12)
+
+
+### Features
+
+* **navigator:** add a permission-gated skygrid entry ([#532](https://github.com/OneLiteFeatherNET/Titan/issues/532)) ([1284f70](https://github.com/OneLiteFeatherNET/Titan/commit/1284f700d95995941f7508576334c112f2e65d4b))
+* **radio:** map every midi program and drum key to a fitting note block sound ([#528](https://github.com/OneLiteFeatherNET/Titan/issues/528)) ([670f720](https://github.com/OneLiteFeatherNET/Titan/commit/670f72002940ad17662cc7e18346529f50d22ee8))
+* **radio:** show original artist and midi source instead of the disc description ([#527](https://github.com/OneLiteFeatherNET/Titan/issues/527)) ([21f47c8](https://github.com/OneLiteFeatherNET/Titan/commit/21f47c836970eaf302a2fca78dec9a4f29b25cf6))
+
+
+### Bug Fixes
+
+* **deps:** update dependency ch.qos.logback:logback-classic to v1.6.7 ([#540](https://github.com/OneLiteFeatherNET/Titan/issues/540)) ([faf0a14](https://github.com/OneLiteFeatherNET/Titan/commit/faf0a14bc8b01639e91cf0533f4e502082f2946d))
+* **deps:** update dependency ch.qos.logback:logback-classic to v1.6.8 ([#558](https://github.com/OneLiteFeatherNET/Titan/issues/558)) ([f597de6](https://github.com/OneLiteFeatherNET/Titan/commit/f597de6d83c9ef93e7888692c2db3197c4454eb2))
+* **deps:** update dependency com.google.guava:guava to v33.8.0 ([#533](https://github.com/OneLiteFeatherNET/Titan/issues/533)) ([ef85857](https://github.com/OneLiteFeatherNET/Titan/commit/ef85857c029a8e34cb142793fb1bb58e8f6d2a2d))
+* **deps:** update dependency net.onelitefeather:aonyx-bom to v0.8.10 ([#546](https://github.com/OneLiteFeatherNET/Titan/issues/546)) ([2d5f26c](https://github.com/OneLiteFeatherNET/Titan/commit/2d5f26c59bc92796e3ac4eacccacc0916c399fdc))
+* **deps:** update dependency net.onelitefeather:pica to v0.1.7 ([#544](https://github.com/OneLiteFeatherNET/Titan/issues/544)) ([47c457e](https://github.com/OneLiteFeatherNET/Titan/commit/47c457e9535392e12619a79f046cb7b7254655a5))
+* **deps:** update dependency net.onelitefeather:pica to v0.1.8 ([#549](https://github.com/OneLiteFeatherNET/Titan/issues/549)) ([9aee9ef](https://github.com/OneLiteFeatherNET/Titan/commit/9aee9ef406e0f16d8a5f41e4f6b9dbb9765f4db3))
+* **deps:** update dependency net.onelitefeather:pica to v0.2.0 ([#553](https://github.com/OneLiteFeatherNET/Titan/issues/553)) ([4979742](https://github.com/OneLiteFeatherNET/Titan/commit/4979742615d0ac232d66d372379cff76f287f4fa))
+* **deps:** update dependency net.onelitefeather:pica to v0.2.1 ([#556](https://github.com/OneLiteFeatherNET/Titan/issues/556)) ([7ecd19c](https://github.com/OneLiteFeatherNET/Titan/commit/7ecd19cbda7c69c6c099c43dc0c0da78b4316c99))
+* **deps:** update dependency net.onelitefeather:pica to v0.2.2 ([#559](https://github.com/OneLiteFeatherNET/Titan/issues/559)) ([785a653](https://github.com/OneLiteFeatherNET/Titan/commit/785a653f645486ead4885823ed2922006206a8aa))
+* **deps:** update dependency org.flywaydb:flyway-database-postgresql to v13.12.0 ([2af9b99](https://github.com/OneLiteFeatherNET/Titan/commit/2af9b99a6cc34876e2a91b27851e2f1a1c09dd17))
+* **deps:** update dependency org.hibernate.orm:hibernate-core to v7.4.15.final ([#537](https://github.com/OneLiteFeatherNET/Titan/issues/537)) ([6d259be](https://github.com/OneLiteFeatherNET/Titan/commit/6d259be39af7b8411bebc3c19e524006cfa50a85))
+* **deps:** update dependency org.postgresql:postgresql to v42.7.15 ([#542](https://github.com/OneLiteFeatherNET/Titan/issues/542)) ([d482ee1](https://github.com/OneLiteFeatherNET/Titan/commit/d482ee13e582682f2fa64db526618fe9088e3694))
+* **deps:** update flyway to v13.12.0 ([#531](https://github.com/OneLiteFeatherNET/Titan/issues/531)) ([2af9b99](https://github.com/OneLiteFeatherNET/Titan/commit/2af9b99a6cc34876e2a91b27851e2f1a1c09dd17))
+* **deps:** update flyway to v13.12.1 ([#535](https://github.com/OneLiteFeatherNET/Titan/issues/535)) ([578ffaf](https://github.com/OneLiteFeatherNET/Titan/commit/578ffafd5bcdecba1f10fe341e48509651d6ce1a))
+* **deps:** update flyway to v13.12.2 ([#550](https://github.com/OneLiteFeatherNET/Titan/issues/550)) ([4371e06](https://github.com/OneLiteFeatherNET/Titan/commit/4371e0697977a799246e1e874c72285e517e3098))
+
 ## [4.11.1](https://github.com/OneLiteFeatherNET/Titan/compare/v4.11.0...v4.11.1) (2026-10-27)
 
 
