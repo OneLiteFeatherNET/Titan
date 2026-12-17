@@ -60,7 +60,7 @@ dependencyResolutionManagement {
             version("hibernate", "7.4.18.Final")
             version("hikaricp", "7.1.0")
             version("postgresql", "42.7.15")
-            version("flyway", "13.14.0")
+            version("flyway", "13.15.0")
             version("testcontainers", "2.0.5")
 
             // Minestom
