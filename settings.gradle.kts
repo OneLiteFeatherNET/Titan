@@ -53,7 +53,7 @@ dependencyResolutionManagement {
 
             version("slf4j", "2.0.20")
             version("logback", "1.6.10")
-            version("sentry", "8.65.1")
+            version("sentry", "8.66.0")
             // The API the OpenTelemetry Java agent 2.16.0 bundles (SDK/API 1.50.0); keep both in step.
             version("opentelemetry", "1.69.1")
 
