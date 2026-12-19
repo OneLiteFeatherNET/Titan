@@ -1,5 +1,50 @@
 # Changelog
 
+## [4.12.0](https://github.com/OneLiteFeatherNET/Titan/compare/v4.11.1...v4.12.0) (2026-12-19)
+
+
+### Features
+
+* **navigator:** add a permission-gated skygrid entry ([#532](https://github.com/OneLiteFeatherNET/Titan/issues/532)) ([1284f70](https://github.com/OneLiteFeatherNET/Titan/commit/1284f700d95995941f7508576334c112f2e65d4b))
+* **radio:** map every midi program and drum key to a fitting note block sound ([#528](https://github.com/OneLiteFeatherNET/Titan/issues/528)) ([670f720](https://github.com/OneLiteFeatherNET/Titan/commit/670f72002940ad17662cc7e18346529f50d22ee8))
+* **radio:** show original artist and midi source instead of the disc description ([#527](https://github.com/OneLiteFeatherNET/Titan/issues/527)) ([21f47c8](https://github.com/OneLiteFeatherNET/Titan/commit/21f47c836970eaf302a2fca78dec9a4f29b25cf6))
+
+
+### Bug Fixes
+
+* **deps:** update avaje-inject to v12.8 ([#547](https://github.com/OneLiteFeatherNET/Titan/issues/547)) ([dac4ffd](https://github.com/OneLiteFeatherNET/Titan/commit/dac4ffd43f75eeeceeb2522ada95369950fcc301))
+* **deps:** update dependency ch.qos.logback:logback-classic to v1.6.10 ([#572](https://github.com/OneLiteFeatherNET/Titan/issues/572)) ([a8fffd3](https://github.com/OneLiteFeatherNET/Titan/commit/a8fffd31d54cc07356332b5f544e03451b60b93c))
+* **deps:** update dependency ch.qos.logback:logback-classic to v1.6.7 ([#540](https://github.com/OneLiteFeatherNET/Titan/issues/540)) ([faf0a14](https://github.com/OneLiteFeatherNET/Titan/commit/faf0a14bc8b01639e91cf0533f4e502082f2946d))
+* **deps:** update dependency ch.qos.logback:logback-classic to v1.6.8 ([#558](https://github.com/OneLiteFeatherNET/Titan/issues/558)) ([f597de6](https://github.com/OneLiteFeatherNET/Titan/commit/f597de6d83c9ef93e7888692c2db3197c4454eb2))
+* **deps:** update dependency ch.qos.logback:logback-classic to v1.6.9 ([#571](https://github.com/OneLiteFeatherNET/Titan/issues/571)) ([0a82f4f](https://github.com/OneLiteFeatherNET/Titan/commit/0a82f4fd367b0e68a9276d2f654d4d6079656be6))
+* **deps:** update dependency com.google.guava:guava to v33.8.0 ([#533](https://github.com/OneLiteFeatherNET/Titan/issues/533)) ([ef85857](https://github.com/OneLiteFeatherNET/Titan/commit/ef85857c029a8e34cb142793fb1bb58e8f6d2a2d))
+* **deps:** update dependency io.opentelemetry:opentelemetry-bom to v1.68.0 ([#539](https://github.com/OneLiteFeatherNET/Titan/issues/539)) ([e902215](https://github.com/OneLiteFeatherNET/Titan/commit/e9022153499158a660515278963fb2e1c9038ec1))
+* **deps:** update dependency io.opentelemetry:opentelemetry-bom to v1.69.0 ([#563](https://github.com/OneLiteFeatherNET/Titan/issues/563)) ([9b0fabf](https://github.com/OneLiteFeatherNET/Titan/commit/9b0fabf38e71249e6047cece5e657992751ea49f))
+* **deps:** update dependency io.opentelemetry:opentelemetry-bom to v1.69.1 ([#570](https://github.com/OneLiteFeatherNET/Titan/issues/570)) ([3d7a218](https://github.com/OneLiteFeatherNET/Titan/commit/3d7a2181a367dc716814e822869778e0c852cb60))
+* **deps:** update dependency io.sentry:sentry-bom to v8.63.0 ([#536](https://github.com/OneLiteFeatherNET/Titan/issues/536)) ([daee7d8](https://github.com/OneLiteFeatherNET/Titan/commit/daee7d822cbf94fcd93091a02580334564b1b801))
+* **deps:** update dependency io.sentry:sentry-bom to v8.64.0 ([#565](https://github.com/OneLiteFeatherNET/Titan/issues/565)) ([688bdde](https://github.com/OneLiteFeatherNET/Titan/commit/688bdde576f161871bd9131077571e663dc99b67))
+* **deps:** update dependency io.sentry:sentry-bom to v8.65.0 ([#567](https://github.com/OneLiteFeatherNET/Titan/issues/567)) ([b20f84c](https://github.com/OneLiteFeatherNET/Titan/commit/b20f84c8489718db3b7a39e63d09caa3b3b9e2af))
+* **deps:** update dependency io.sentry:sentry-bom to v8.65.1 ([#568](https://github.com/OneLiteFeatherNET/Titan/issues/568)) ([76c709c](https://github.com/OneLiteFeatherNET/Titan/commit/76c709c0a3f0212b43f8ca5f81db7e4085a9562a))
+* **deps:** update dependency net.onelitefeather:aonyx-bom to v0.8.10 ([#546](https://github.com/OneLiteFeatherNET/Titan/issues/546)) ([2d5f26c](https://github.com/OneLiteFeatherNET/Titan/commit/2d5f26c59bc92796e3ac4eacccacc0916c399fdc))
+* **deps:** update dependency net.onelitefeather:pica to v0.1.7 ([#544](https://github.com/OneLiteFeatherNET/Titan/issues/544)) ([47c457e](https://github.com/OneLiteFeatherNET/Titan/commit/47c457e9535392e12619a79f046cb7b7254655a5))
+* **deps:** update dependency net.onelitefeather:pica to v0.1.8 ([#549](https://github.com/OneLiteFeatherNET/Titan/issues/549)) ([9aee9ef](https://github.com/OneLiteFeatherNET/Titan/commit/9aee9ef406e0f16d8a5f41e4f6b9dbb9765f4db3))
+* **deps:** update dependency net.onelitefeather:pica to v0.2.0 ([#553](https://github.com/OneLiteFeatherNET/Titan/issues/553)) ([4979742](https://github.com/OneLiteFeatherNET/Titan/commit/4979742615d0ac232d66d372379cff76f287f4fa))
+* **deps:** update dependency net.onelitefeather:pica to v0.2.1 ([#556](https://github.com/OneLiteFeatherNET/Titan/issues/556)) ([7ecd19c](https://github.com/OneLiteFeatherNET/Titan/commit/7ecd19cbda7c69c6c099c43dc0c0da78b4316c99))
+* **deps:** update dependency net.onelitefeather:pica to v0.2.2 ([#559](https://github.com/OneLiteFeatherNET/Titan/issues/559)) ([785a653](https://github.com/OneLiteFeatherNET/Titan/commit/785a653f645486ead4885823ed2922006206a8aa))
+* **deps:** update dependency org.flywaydb:flyway-database-postgresql to v13.12.0 ([2af9b99](https://github.com/OneLiteFeatherNET/Titan/commit/2af9b99a6cc34876e2a91b27851e2f1a1c09dd17))
+* **deps:** update dependency org.hibernate.orm:hibernate-core to v7.4.15.final ([#537](https://github.com/OneLiteFeatherNET/Titan/issues/537)) ([6d259be](https://github.com/OneLiteFeatherNET/Titan/commit/6d259be39af7b8411bebc3c19e524006cfa50a85))
+* **deps:** update dependency org.hibernate.orm:hibernate-core to v7.4.16.final ([#560](https://github.com/OneLiteFeatherNET/Titan/issues/560)) ([e5c7096](https://github.com/OneLiteFeatherNET/Titan/commit/e5c7096eee4b9e04c53b07ba88f3c2fa5931c83a))
+* **deps:** update dependency org.hibernate.orm:hibernate-core to v7.4.17.final ([#561](https://github.com/OneLiteFeatherNET/Titan/issues/561)) ([11e6164](https://github.com/OneLiteFeatherNET/Titan/commit/11e6164326f8ed33424849049a569470fd6bc37b))
+* **deps:** update dependency org.hibernate.orm:hibernate-core to v7.4.18.final ([#562](https://github.com/OneLiteFeatherNET/Titan/issues/562)) ([68a2cff](https://github.com/OneLiteFeatherNET/Titan/commit/68a2cffad0bf042ecd33903eac397f11965448f4))
+* **deps:** update dependency org.mockito:mockito-core to v5.25.0 ([#545](https://github.com/OneLiteFeatherNET/Titan/issues/545)) ([e0bc31a](https://github.com/OneLiteFeatherNET/Titan/commit/e0bc31a8a6b830e0be4c0feb8b9110df776d22e8))
+* **deps:** update dependency org.postgresql:postgresql to v42.7.15 ([#542](https://github.com/OneLiteFeatherNET/Titan/issues/542)) ([d482ee1](https://github.com/OneLiteFeatherNET/Titan/commit/d482ee13e582682f2fa64db526618fe9088e3694))
+* **deps:** update flyway to v13.12.0 ([#531](https://github.com/OneLiteFeatherNET/Titan/issues/531)) ([2af9b99](https://github.com/OneLiteFeatherNET/Titan/commit/2af9b99a6cc34876e2a91b27851e2f1a1c09dd17))
+* **deps:** update flyway to v13.12.1 ([#535](https://github.com/OneLiteFeatherNET/Titan/issues/535)) ([578ffaf](https://github.com/OneLiteFeatherNET/Titan/commit/578ffafd5bcdecba1f10fe341e48509651d6ce1a))
+* **deps:** update flyway to v13.12.2 ([#550](https://github.com/OneLiteFeatherNET/Titan/issues/550)) ([4371e06](https://github.com/OneLiteFeatherNET/Titan/commit/4371e0697977a799246e1e874c72285e517e3098))
+* **deps:** update flyway to v13.13.0 ([#554](https://github.com/OneLiteFeatherNET/Titan/issues/554)) ([a9eed74](https://github.com/OneLiteFeatherNET/Titan/commit/a9eed74fee0b0104538b268089e914b5d331acf9))
+* **deps:** update flyway to v13.14.0 ([#564](https://github.com/OneLiteFeatherNET/Titan/issues/564)) ([6d1a056](https://github.com/OneLiteFeatherNET/Titan/commit/6d1a0562fdba0e439c006ca1a4bd05384ad41f64))
+* **deps:** update flyway to v13.15.0 ([#569](https://github.com/OneLiteFeatherNET/Titan/issues/569)) ([c1d237a](https://github.com/OneLiteFeatherNET/Titan/commit/c1d237abcd841749f262bf549ceed9939810a24d))
+
 ## [4.11.1](https://github.com/OneLiteFeatherNET/Titan/compare/v4.11.0...v4.11.1) (2026-10-27)
 
 
