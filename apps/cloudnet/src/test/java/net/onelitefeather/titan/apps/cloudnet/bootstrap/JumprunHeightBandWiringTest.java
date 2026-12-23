@@ -132,7 +132,7 @@ class JumprunHeightBandWiringTest {
 
     /** The client reports a position in one move packet, as after a lag spike. */
     private static void clientMovesTo(Env env, Player player, Pos to) {
-        env.process().packetListener().processClientPacket(new ClientTeleportConfirmPacket(player.getLastSentTeleportId()), player.getPlayerConnection());
+        env.process().packetListener().processClientPacket(new ClientTeleportConfirmPacket(player.getLastSentTeleportId(), player.getPosition()), player.getPlayerConnection());
         env.process().packetListener().processClientPacket(new ClientPlayerPositionPacket(to, false, false), player.getPlayerConnection());
     }
 

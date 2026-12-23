@@ -26,7 +26,7 @@ import net.minestom.server.entity.Player;
 import net.minestom.server.event.player.PlayerCustomClickEvent;
 import net.minestom.server.instance.Instance;
 import net.minestom.server.network.packet.server.play.CameraPacket;
-import net.minestom.server.network.packet.server.play.EntityAnimationPacket;
+import net.minestom.server.network.packet.server.play.SwingAnimationPacket;
 import net.minestom.testing.Collector;
 import net.minestom.testing.Env;
 import net.minestom.testing.TestConnection;
@@ -76,7 +76,7 @@ final class DanceFixtures {
         Player player = connection.connect(instance);
         player.teleport(spot);
         Collector<CameraPacket> cameras = connection.trackIncoming(CameraPacket.class);
-        Collector<EntityAnimationPacket> animations = connection.trackIncoming(EntityAnimationPacket.class);
+        Collector<SwingAnimationPacket> animations = connection.trackIncoming(SwingAnimationPacket.class);
         return new Dancer(player, cameras, animations);
     }
 
@@ -112,6 +112,6 @@ final class DanceFixtures {
 
     /** A player and the packets sent to him that the dance tests look at. */
     record Dancer(Player player, Collector<CameraPacket> cameras,
-                  Collector<EntityAnimationPacket> animations) {
+                  Collector<SwingAnimationPacket> animations) {
     }
 }

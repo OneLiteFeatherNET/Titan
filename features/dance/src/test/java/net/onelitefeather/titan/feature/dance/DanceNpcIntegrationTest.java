@@ -27,11 +27,11 @@ import net.minestom.server.entity.Entity;
 import net.minestom.server.entity.EntityPose;
 import net.minestom.server.entity.LivingEntity;
 import net.minestom.server.entity.Player;
+import net.minestom.server.entity.PlayerHand;
 import net.minestom.server.entity.PlayerSkin;
 import net.minestom.server.entity.metadata.LivingEntityMeta;
 import net.minestom.server.entity.metadata.avatar.MannequinMeta;
 import net.minestom.server.instance.Instance;
-import net.minestom.server.network.packet.server.play.EntityAnimationPacket;
 import net.minestom.server.network.player.ResolvableProfile;
 import net.minestom.testing.Env;
 import net.minestom.testing.extension.MicrotusExtension;
@@ -288,7 +288,7 @@ class DanceNpcIntegrationTest {
     }
 
     private static boolean swung(DanceFixtures.Dancer watcher, int npcId) {
-        return watcher.animations().collect().stream().anyMatch(packet -> packet.entityId() == npcId && packet.animation() == EntityAnimationPacket.Animation.SWING_MAIN_ARM);
+        return watcher.animations().collect().stream().anyMatch(packet -> packet.entityId() == npcId && packet.hand() == PlayerHand.MAIN);
     }
 
     @DisplayName("The spin reaches the NPC: its pose and the riptide flag the client renders")
