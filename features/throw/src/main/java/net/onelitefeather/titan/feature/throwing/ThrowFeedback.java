@@ -17,13 +17,11 @@ package net.onelitefeather.titan.feature.throwing;
 
 import java.time.Clock;
 import java.time.Duration;
-import java.time.Instant;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 import net.kyori.adventure.text.Component;
 import net.minestom.server.entity.Player;
+import net.onelitefeather.titan.core.utils.Cooldown;
 import net.onelitefeather.titan.feature.throwing.ThrowRules.Refusal;
 
 /**
@@ -41,28 +39,24 @@ final class ThrowFeedback {
         void actionBar(Player player, Component text);
     }
 
-    private final Clock clock;
     private final Sink sink;
-    private final Map<UUID, Instant> lastShown = new HashMap<>();
+    private final Cooldown<UUID> notices;
 
     ThrowFeedback(Clock clock, Sink sink) {
-        this.clock = Objects.requireNonNull(clock, "clock must not be null");
+        this.notices = new Cooldown<>(clock, INTERVAL);
         this.sink = Objects.requireNonNull(sink, "sink must not be null");
     }
 
     /** Shows the reason to the thrower, unless one was shown less than {@link #INTERVAL} ago. */
     void refused(Player thrower, Refusal refusal) {
-        Instant now = this.clock.instant();
-        Instant last = this.lastShown.get(thrower.getUuid());
-        if (last != null && now.isBefore(last.plus(INTERVAL))) {
+        if (!this.notices.tryStart(thrower.getUuid())) {
             return;
         }
-        this.lastShown.put(thrower.getUuid(), now);
         this.sink.actionBar(thrower, ThrowMessages.text(ThrowMessages.refusalKey(refusal), thrower.getLocale()));
     }
 
-    /** Forgets the player; called when they leave, so the map does not grow with every visitor. */
+    /** Forgets the player; called when they leave. */
     void forget(UUID player) {
-        this.lastShown.remove(player);
+        this.notices.forget(player);
     }
 }
