@@ -45,10 +45,13 @@ import net.minestom.server.event.player.PlayerDisconnectEvent;
 import net.minestom.server.event.player.PlayerEntityInteractEvent;
 import net.minestom.server.event.player.PlayerPacketEvent;
 import net.minestom.server.instance.Instance;
+import net.minestom.server.instance.block.Block;
+import net.minestom.server.instance.block.BlockTags;
 import net.minestom.server.item.ItemStack;
 import net.minestom.server.network.packet.client.play.ClientInputPacket;
 import net.minestom.server.network.packet.server.play.ParticlePacket;
 import net.minestom.server.particle.Particle;
+import net.minestom.server.registry.RegistryTag;
 import net.minestom.server.sound.SoundEvent;
 import net.minestom.server.timer.Scheduler;
 import net.minestom.server.timer.Task;
@@ -98,6 +101,7 @@ public final class ThrowModule {
     private static final Particle PREVIEW_PARTICLE = Particle.END_ROD;
     private static final Particle LANDING_PARTICLE = Particle.HAPPY_VILLAGER;
     private static final Particle THROW_PARTICLE = Particle.CLOUD;
+    private static final RegistryTag<Block> BLOCKS_MOTION = Block.staticRegistry().getOrCreateTag(BlockTags.BLOCKS_MOTION);
 
     private final EventNode<Event> titan;
     private final Scheduler scheduler;
@@ -420,7 +424,7 @@ public final class ThrowModule {
         }
         Vec impulse = ThrowVelocity.impulse(thrower.getPosition().direction(), strength);
         Point eyes = thrower.getPosition().add(0, thrower.getEyeHeight(), 0);
-        Trajectory trajectory = ThrowTrajectory.compute(eyes, impulse, point -> instance.getBlock(point).blocksMotion());
+        Trajectory trajectory = ThrowTrajectory.compute(eyes, impulse, point -> BLOCKS_MOTION.contains(instance.getBlock(point).registryKey()));
         for (Vec point : trajectory.points()) {
             thrower.sendPacket(new ParticlePacket(PREVIEW_PARTICLE, point.x(), point.y(), point.z(), 0f, 0f, 0f, 0f, 1));
         }

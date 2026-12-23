@@ -245,7 +245,7 @@ public final class JumprunFixture implements AutoCloseable {
      */
     void sendPositionPacket(Player player, Pos to, boolean onGround) {
         // Minestom drops movement until the client has confirmed the last teleport it was sent.
-        env.process().packetListener().processClientPacket(new ClientTeleportConfirmPacket(player.getLastSentTeleportId()), player.getPlayerConnection());
+        env.process().packetListener().processClientPacket(new ClientTeleportConfirmPacket(player.getLastSentTeleportId(), player.getPosition()), player.getPlayerConnection());
         env.process().packetListener().processClientPacket(new ClientPlayerPositionPacket(to, onGround, false), player.getPlayerConnection());
     }
 

@@ -25,7 +25,7 @@ import net.kyori.adventure.title.Title;
 import net.minestom.server.coordinate.Vec;
 import net.minestom.server.entity.Player;
 import net.minestom.server.instance.Instance;
-import net.minestom.server.network.packet.server.play.EntityAnimationPacket;
+import net.minestom.server.network.packet.server.play.HitAnimationPacket;
 import net.minestom.server.network.packet.server.play.ParticlePacket;
 import net.minestom.server.particle.Particle;
 import net.minestom.server.sound.SoundEvent;
@@ -87,7 +87,7 @@ final class TagEffects {
         attacker.playSound(Sound.sound(SOUND, Sound.Source.PLAYER, SOUND_VOLUME, SOUND_PITCH), attacker.getPosition());
         target.playSound(Sound.sound(SOUND, Sound.Source.PLAYER, SOUND_VOLUME, SOUND_PITCH), target.getPosition());
         target.showTitle(Title.title(TagMessages.text(TagMessages.TITLE, target.getLocale()), TagMessages.text(TagMessages.SUBTITLE, target.getLocale())));
-        target.sendPacketToViewersAndSelf(new EntityAnimationPacket(target.getEntityId(), EntityAnimationPacket.Animation.TAKE_DAMAGE));
+        target.sendPacketToViewersAndSelf(new HitAnimationPacket(target.getEntityId(), 0f));
     }
 
     /** A hit within the cooldown: a hint in the action bar only, no sound. */
