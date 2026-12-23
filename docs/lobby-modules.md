@@ -553,7 +553,7 @@ heißt auf jedem Server `dance`, unabhängig von der Sprache; nur die Texte sind
 
 - **Tänze** sind im Code festgelegt (`Dance`, Schritte in Ticks in `DanceSequence`): `wave`, `groove`
   und `party` sind frei, `spin` braucht `titan.dance.spin`.
-- **Ein Tanz je Spieler gleichzeitig**, danach drei Sekunden Pause (`DanceCooldown.PAUSE`, aus der
+- **Ein Tanz je Spieler gleichzeitig**, danach drei Sekunden Pause (`DanceService.PAUSE`, aus der
   injizierten `Clock`).
 - **Der NPC tanzt, nicht der Spieler:** Während eines Tanzes ist der echte Spieler für alle anderen
   unsichtbar (`Entity#updateViewableRule`, auch für Spieler, die während des Tanzes dazukommen). An
