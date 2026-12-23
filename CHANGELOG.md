@@ -1,5 +1,17 @@
 # Changelog
 
+## [4.13.0](https://github.com/OneLiteFeatherNET/Titan/compare/v4.12.0...v4.13.0) (2026-12-23)
+
+
+### Features
+
+* **deps:** update dependency net.onelitefeather:aonyx-bom to v0.9.0 ([#573](https://github.com/OneLiteFeatherNET/Titan/issues/573)) ([e7b0dad](https://github.com/OneLiteFeatherNET/Titan/commit/e7b0dad38171c0657c64a1b87a460e51521566ea))
+
+
+### Bug Fixes
+
+* **deps:** update dependency net.onelitefeather:aonyx-bom to v0.9.1 ([#580](https://github.com/OneLiteFeatherNET/Titan/issues/580)) ([09311ce](https://github.com/OneLiteFeatherNET/Titan/commit/09311ceb73a4f5273beb8b3274d057a282f31f6f))
+
 ## [4.12.0](https://github.com/OneLiteFeatherNET/Titan/compare/v4.11.1...v4.12.0) (2026-12-22)
 
 
