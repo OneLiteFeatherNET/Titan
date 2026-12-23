@@ -48,6 +48,7 @@ import net.minestom.server.timer.Scheduler;
 import net.onelitefeather.titan.core.module.FeatureNode;
 import net.onelitefeather.titan.core.permission.PermissionService;
 import net.onelitefeather.titan.core.telemetry.Telemetry;
+import net.onelitefeather.titan.core.utils.Cooldown;
 import net.onelitefeather.titan.feature.dance.DanceService.StartResult;
 import net.onelitefeather.titan.feature.dance.DanceService.StopReason;
 import org.slf4j.Logger;
@@ -85,7 +86,7 @@ public final class DanceModule {
         this.messages = new DanceMessages();
         DancePermissions dancePermissions = new DancePermissions(Objects.requireNonNull(permissions, "permissions"));
         this.menu = new DanceMenu(this.messages, dancePermissions);
-        this.service = new DanceService(Objects.requireNonNull(scheduler, "scheduler"), new DanceCooldown(Objects.requireNonNull(clock, "clock")), dancePermissions, new DanceTelemetry(telemetry), effectsFor);
+        this.service = new DanceService(Objects.requireNonNull(scheduler, "scheduler"), new Cooldown<>(Objects.requireNonNull(clock, "clock"), DanceService.PAUSE), dancePermissions, new DanceTelemetry(telemetry), effectsFor);
     }
 
     @PostConstruct
