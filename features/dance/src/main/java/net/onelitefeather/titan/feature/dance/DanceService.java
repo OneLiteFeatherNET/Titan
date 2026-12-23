@@ -15,6 +15,7 @@
  */
 package net.onelitefeather.titan.feature.dance;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -27,6 +28,7 @@ import net.minestom.server.instance.Instance;
 import net.minestom.server.timer.Scheduler;
 import net.minestom.server.timer.Task;
 import net.minestom.server.timer.TaskSchedule;
+import net.onelitefeather.titan.core.utils.Cooldown;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -37,6 +39,9 @@ import org.slf4j.LoggerFactory;
  * before has failed.
  */
 final class DanceService {
+
+    /** The pause between two starts of the same player. */
+    static final Duration PAUSE = Duration.ofSeconds(3);
 
     private static final Logger LOGGER = LoggerFactory.getLogger(DanceService.class);
 
@@ -51,13 +56,13 @@ final class DanceService {
     }
 
     private final Scheduler scheduler;
-    private final DanceCooldown cooldown;
+    private final Cooldown<UUID> cooldown;
     private final DancePermissions permissions;
     private final DanceTelemetry telemetry;
     private final Function<LivingEntity, DanceEffects> effectsFor;
     private final Map<UUID, ActiveDance> active = new HashMap<>();
 
-    DanceService(Scheduler scheduler, DanceCooldown cooldown, DancePermissions permissions, DanceTelemetry telemetry, Function<LivingEntity, DanceEffects> effectsFor) {
+    DanceService(Scheduler scheduler, Cooldown<UUID> cooldown, DancePermissions permissions, DanceTelemetry telemetry, Function<LivingEntity, DanceEffects> effectsFor) {
         this.scheduler = scheduler;
         this.cooldown = cooldown;
         this.permissions = permissions;
@@ -102,7 +107,7 @@ final class DanceService {
             stop(id, StopReason.FAILED);
             throw e;
         }
-        this.cooldown.markStarted(id);
+        this.cooldown.start(id);
         this.telemetry.started(dance);
         LOGGER.debug("Dance {} started for {}", dance.id(), id);
         return StartResult.STARTED;

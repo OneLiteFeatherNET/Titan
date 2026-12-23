@@ -23,8 +23,6 @@ import jakarta.inject.Singleton;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
@@ -64,6 +62,7 @@ import net.onelitefeather.titan.core.settings.BooleanSetting;
 import net.onelitefeather.titan.core.settings.PlayerSettings;
 import net.onelitefeather.titan.core.settings.SettingsRegistry;
 import net.onelitefeather.titan.core.telemetry.Telemetry;
+import net.onelitefeather.titan.core.utils.Cooldown;
 import net.onelitefeather.titan.feature.throwing.ThrowRules.Party;
 import net.onelitefeather.titan.feature.throwing.ThrowRules.Refusal;
 import net.onelitefeather.titan.feature.throwing.ThrowTrajectory.Trajectory;
@@ -118,11 +117,8 @@ public final class ThrowModule {
     private final ThrowFeedback feedback;
     private final ThrowFeedback.Sink actionBars;
     private final ChargeMeter meter = new ChargeMeter();
-    /**
-     * When each thrower's last click was evaluated; the client's repeats within the grace are
-     * ignored.
-     */
-    private final Map<UUID, Instant> lastPickupClick = new HashMap<>();
+    /** Starts with each evaluated click; the client's repeats within the grace are ignored. */
+    private final Cooldown<UUID> pickupClicks;
     private FeatureNode node;
     private Task tick;
     private long ticks;
@@ -144,6 +140,7 @@ public final class ThrowModule {
         this.metrics = new ThrowTelemetry(this.telemetry);
         this.messages = new ThrowMessages();
         this.cooldowns = new ThrowCooldowns(clock);
+        this.pickupClicks = new Cooldown<>(clock, PICKUP_CLICK_GRACE);
         this.actionBars = Objects.requireNonNull(actionBars, "actionBars must not be null");
         this.feedback = new ThrowFeedback(clock, this.actionBars);
     }
@@ -195,13 +192,10 @@ public final class ThrowModule {
         if (!thrower.getItemInMainHand().isAir() || thrower.getInstance() == null || thrower.getInstance() != target.getInstance()) {
             return;
         }
-        Instant now = this.clock.instant();
-        Instant lastEvaluated = this.lastPickupClick.get(thrower.getUuid());
-        if (lastEvaluated != null && now.isBefore(lastEvaluated.plus(PICKUP_CLICK_GRACE))) {
+        if (!this.pickupClicks.tryStart(thrower.getUuid())) {
             // The second packet of the same click, or a repeat while the button is held.
             return;
         }
-        this.lastPickupClick.put(thrower.getUuid(), now);
         pickUp(thrower, target);
     }
 
@@ -342,7 +336,7 @@ public final class ThrowModule {
             this.flights.forget(id);
             this.feedback.forget(id);
             this.meter.forget(id);
-            this.lastPickupClick.remove(id);
+            this.pickupClicks.forget(id);
         }
     }
 

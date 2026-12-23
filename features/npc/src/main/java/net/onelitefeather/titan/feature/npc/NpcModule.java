@@ -26,6 +26,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicBoolean;
 import net.kyori.adventure.text.Component;
@@ -52,6 +53,7 @@ import net.onelitefeather.titan.core.portal.PlayerCounts;
 import net.onelitefeather.titan.core.portal.ServiceCount;
 import net.onelitefeather.titan.core.portal.TaskJoin;
 import net.onelitefeather.titan.core.telemetry.Telemetry;
+import net.onelitefeather.titan.core.utils.Cooldown;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -87,7 +89,7 @@ public final class NpcModule {
     private final Scheduler scheduler;
     private final Executor reads;
     private final Optional<PlayerCounts> counts;
-    private final ClickCooldown cooldown;
+    private final Cooldown<UUID> cooldown;
     private final Telemetry telemetry;
     private final NpcTelemetry npcTelemetry;
     private final List<Npc> started = new ArrayList<>();
@@ -105,7 +107,7 @@ public final class NpcModule {
         this.scheduler = Objects.requireNonNull(scheduler, "scheduler");
         this.reads = Objects.requireNonNull(reads, "reads");
         this.counts = Objects.requireNonNull(counts, "counts");
-        this.cooldown = new ClickCooldown(Objects.requireNonNull(clock, "clock"), COOLDOWN);
+        this.cooldown = new Cooldown<>(Objects.requireNonNull(clock, "clock"), COOLDOWN);
         this.telemetry = Objects.requireNonNull(telemetry, "telemetry");
         this.npcTelemetry = new NpcTelemetry(this.telemetry);
     }
@@ -173,7 +175,7 @@ public final class NpcModule {
             return;
         }
         LobbyNpc npc = clicked.get().npc();
-        if (!this.cooldown.tryAcquire(player.getUuid())) {
+        if (!this.cooldown.tryStart(player.getUuid())) {
             this.npcTelemetry.interaction(npc.id(), "cooldown");
             return;
         }

@@ -17,11 +17,8 @@ package net.onelitefeather.titan.feature.tickle;
 
 import java.time.Clock;
 import java.time.Duration;
-import java.time.Instant;
-import java.util.Map;
-import java.util.Objects;
 import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
+import net.onelitefeather.titan.core.utils.Cooldown;
 
 /**
  * Lets one ordered pair (tickler, target) hear a tickle sound at most once per {@link #INTERVAL}.
@@ -35,25 +32,16 @@ final class TicklePairLimiter {
     private record Pair(UUID tickler, UUID target) {
     }
 
-    private final Clock clock;
-    private final Map<Pair, Instant> lastPlayed = new ConcurrentHashMap<>();
+    private final Cooldown<Pair> sounds;
 
     TicklePairLimiter(Clock clock) {
-        this.clock = Objects.requireNonNull(clock, "clock");
+        this.sounds = new Cooldown<>(clock, INTERVAL);
     }
 
     /**
      * @return {@code true} if the pair may hear a sound now; the sound then counts as played
      */
     boolean tryAcquire(UUID tickler, UUID target) {
-        Instant now = this.clock.instant();
-        // Entries older than the window can no longer block anything; dropping them keeps the map small.
-        this.lastPlayed.values().removeIf(played -> !now.isBefore(played.plus(INTERVAL)));
-        Pair pair = new Pair(tickler, target);
-        if (this.lastPlayed.containsKey(pair)) {
-            return false;
-        }
-        this.lastPlayed.put(pair, now);
-        return true;
+        return this.sounds.tryStart(new Pair(tickler, target));
     }
 }

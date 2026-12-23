@@ -17,11 +17,8 @@ package net.onelitefeather.titan.feature.throwing;
 
 import java.time.Clock;
 import java.time.Duration;
-import java.time.Instant;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Objects;
 import java.util.UUID;
+import net.onelitefeather.titan.core.utils.Cooldown;
 
 /**
  * The limits against harassment: a thrower waits after a throw, a target waits between pickups
@@ -34,41 +31,38 @@ final class ThrowCooldowns {
     static final Duration TARGET_BETWEEN_PICKUPS = Duration.ofSeconds(20);
     static final Duration PAIR_AFTER_ESCAPE = Duration.ofSeconds(60);
 
-    private final Clock clock;
-    private final Map<UUID, Instant> lastThrow = new HashMap<>();
-    private final Map<UUID, Instant> lastPickup = new HashMap<>();
-    private final Map<Pair, Instant> lastEscape = new HashMap<>();
+    private final Cooldown<UUID> throwers;
+    private final Cooldown<UUID> targets;
+    private final Cooldown<Pair> pairs;
 
     ThrowCooldowns(Clock clock) {
-        this.clock = Objects.requireNonNull(clock, "clock must not be null");
+        this.throwers = new Cooldown<>(clock, THROWER_AFTER_THROW);
+        this.targets = new Cooldown<>(clock, TARGET_BETWEEN_PICKUPS);
+        this.pairs = new Cooldown<>(clock, PAIR_AFTER_ESCAPE);
     }
 
     boolean throwerMayPickUp(UUID thrower) {
-        return elapsed(this.lastThrow.get(thrower), THROWER_AFTER_THROW);
+        return this.throwers.ready(thrower);
     }
 
     void throwerThrew(UUID thrower) {
-        this.lastThrow.put(thrower, this.clock.instant());
+        this.throwers.start(thrower);
     }
 
     boolean targetMayBePickedUp(UUID target) {
-        return elapsed(this.lastPickup.get(target), TARGET_BETWEEN_PICKUPS);
+        return this.targets.ready(target);
     }
 
     void targetPickedUp(UUID target) {
-        this.lastPickup.put(target, this.clock.instant());
+        this.targets.start(target);
     }
 
     boolean pairMayPickUp(UUID thrower, UUID target) {
-        return elapsed(this.lastEscape.get(new Pair(thrower, target)), PAIR_AFTER_ESCAPE);
+        return this.pairs.ready(new Pair(thrower, target));
     }
 
     void pairEscaped(UUID thrower, UUID target) {
-        this.lastEscape.put(new Pair(thrower, target), this.clock.instant());
-    }
-
-    private boolean elapsed(Instant since, Duration cooldown) {
-        return since == null || !this.clock.instant().isBefore(since.plus(cooldown));
+        this.pairs.start(new Pair(thrower, target));
     }
 
     private record Pair(UUID thrower, UUID target) {
